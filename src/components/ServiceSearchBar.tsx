@@ -218,7 +218,7 @@ export default function ServiceSearchBar() {
           className="absolute inset-x-0 top-full z-30 mt-1 max-h-[380px] overflow-y-auto rounded-sm border border-[#E2DDD5] bg-white shadow-[0_16px_36px_rgba(36,37,43,0.12)]"
         >
           {results.length > 0 ? (
-            <ul className="divide-y divide-slate-100 py-1">
+            <ul className="divide-y divide-[#F1F0EE] py-1">
               {results.map((item, idx) => {
                 const isSelected = idx === activeIndex;
                 return (
@@ -270,7 +270,7 @@ export default function ServiceSearchBar() {
               <a
                 href="#contact-enquiry"
                 onClick={() => setIsFocused(false)}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#24252B] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#722F43]"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-sm bg-[#24252B] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#722F43]"
               >
                 <span>Ask Our Experts</span>
                 <ArrowRight className="h-3.5 w-3.5" />

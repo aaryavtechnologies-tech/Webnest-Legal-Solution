@@ -57,7 +57,7 @@ export default function EnquiryForm({
     setReferenceId("");
 
     try {
-      const response = await fetch("/api/enquiries", {
+      const response = await fetch("/api/enquiries/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -144,7 +144,7 @@ export default function EnquiryForm({
             htmlFor={`fullName-${sourcePage}`}
             className="mb-1.5 block text-sm font-medium text-[#24252B]"
           >
-            Full Name <span className="text-red-600">*</span>
+            Full Name <span className="text-[#722F43]">*</span>
           </label>
           <input
             id={`fullName-${sourcePage}`}
@@ -164,7 +164,7 @@ export default function EnquiryForm({
             htmlFor={`email-${sourcePage}`}
             className="mb-1.5 block text-sm font-medium text-[#24252B]"
           >
-            Email Address <span className="text-red-600">*</span>
+            Email Address <span className="text-[#722F43]">*</span>
           </label>
           <input
             id={`email-${sourcePage}`}
@@ -186,7 +186,7 @@ export default function EnquiryForm({
             htmlFor={`phone-${sourcePage}`}
             className="mb-1.5 block text-sm font-medium text-[#24252B]"
           >
-            Phone Number <span className="text-red-600">*</span>
+            Phone Number <span className="text-[#722F43]">*</span>
           </label>
           <input
             id={`phone-${sourcePage}`}
@@ -206,7 +206,7 @@ export default function EnquiryForm({
             htmlFor={`serviceRequired-${sourcePage}`}
             className="mb-1.5 block text-sm font-medium text-[#24252B]"
           >
-            Service Required <span className="text-red-600">*</span>
+            Service Required <span className="text-[#722F43]">*</span>
           </label>
           <select
             id={`serviceRequired-${sourcePage}`}
@@ -246,9 +246,9 @@ export default function EnquiryForm({
       {status === "error" && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+          className="flex items-start gap-2.5 rounded-sm border border-[#722F43]/40 bg-[#722F43]/8 px-4 py-3 text-sm text-[#5A2434]"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#722F43]" />
           <span>{feedback}</span>
         </div>
       )}
@@ -256,14 +256,14 @@ export default function EnquiryForm({
       {status === "success" && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
+          className="flex items-start gap-2.5 rounded-sm border border-[#C6A477] bg-[#F6F2EC] px-4 py-3 text-sm text-[#24252B]"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#722F43]" />
           <div>
-            <p className="font-semibold">Enquiry Received</p>
-            <p className="mt-0.5">{feedback}</p>
+            <p className="font-semibold text-[#24252B]">Enquiry Recorded</p>
+            <p className="mt-0.5 text-[#34343A]">{feedback}</p>
             {referenceId && (
-              <p className="mt-1 text-xs font-medium text-emerald-800">
+              <p className="mt-1 text-xs font-medium text-[#722F43]">
                 Reference ID: <span className="font-mono">{referenceId}</span>
               </p>
             )}

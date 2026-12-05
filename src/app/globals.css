@@ -21,6 +21,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -37,7 +38,30 @@
   }
 }
 
-/* Subtle editorial reveal */
+/* Editorial link underline helper */
+.editorial-underline {
+  position: relative;
+}
+
+.editorial-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 100%;
+  background-color: #C6A477;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-underline:hover::after,
+.editorial-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Subtle editorial reveal fallback for non-motion usage */
 .reveal-section {
   opacity: 0;
   transform: translateY(14px);
@@ -54,6 +78,9 @@
   .reveal-section {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .editorial-underline::after {
     transition: none;
   }
   html {
