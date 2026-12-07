@@ -8,11 +8,11 @@ import styles from "./HeroSection.module.css";
 
 const HERO_BG_SLIDES = [
   {
-    src: "/images/hero-bg-01.jpg",
+    src: "/images/hero-bg-v2-01.jpg",
     alt: "Scales of justice in courtroom setting",
   },
   {
-    src: "/images/hero-bg-02.jpg",
+    src: "/images/hero-bg-v2-02.jpg",
     alt: "Legal consultation handshake over contract documents with gavel and scales",
   },
   {
