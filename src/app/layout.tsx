@@ -24,7 +24,7 @@ const playfair = Playfair_Display({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#24252B",
+  themeColor: "#0A192F",
 };
 
 export const metadata: Metadata = {
@@ -61,10 +61,10 @@ export const metadata: Metadata = {
       "From business registration to taxation, compliance and brand protection, WebNest Legal Solutions helps simplify your business journey with professional assistance.",
     images: [
       {
-        url: "/images/hero-executive-office.jpg",
+        url: "/images/webnest-photo-04.jpg",
         width: 1200,
         height: 675,
-        alt: "WebNest Legal Solutions — Legal & Business Compliance Consultancy",
+        alt: "WebNest Legal Solutions â€” Legal & Business Compliance Consultancy",
       },
     ],
   },
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     title: "WebNest Legal Solutions | Business Registration & Legal Compliance",
     description:
       "Professional private consultancy for business registration, FSSAI, GST, ITR, drafting, and trademark & IP compliance in Kolkata and across India.",
-    images: ["/images/hero-executive-office.jpg"],
+    images: ["/images/webnest-photo-04.jpg"],
   },
   alternates: {
     canonical: "/",
@@ -91,7 +91,7 @@ export default function RootLayout({
     name: SITE_INFO.brandName,
     url: SITE_INFO.domain,
     logo: `${SITE_INFO.domain}/images/webnest-blue.png`,
-    image: `${SITE_INFO.domain}/images/hero-legal-desk.jpg`,
+    image: `${SITE_INFO.domain}/images/webnest-photo-05.jpg`,
     description:
       "Private legal, taxation, trademark, and business registration consultancy in Kolkata, West Bengal, serving entrepreneurs and businesses across India.",
     telephone: "+91-62916-87255",
@@ -116,10 +116,10 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-[#34343A] antialiased selection:bg-[#722F43] selection:text-white">
+      <body className="min-h-screen flex flex-col bg-white text-[#1E293B] antialiased selection:bg-[#1E3A8A] selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-[#24252B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-[#112240] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>

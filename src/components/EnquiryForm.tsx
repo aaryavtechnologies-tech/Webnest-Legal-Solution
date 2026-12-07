@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { CheckCircle2, AlertCircle, Send, MessageCircle, Loader2 } from "lucide-react";
 import { ALL_SERVICE_NAMES, SITE_INFO } from "@/data/site-config";
 import { getMediaByServiceName } from "@/data/service-media";
@@ -20,6 +19,15 @@ interface FormState {
   serviceRequired: string;
   message: string;
 }
+
+const QUICK_SERVICE_PILLS = [
+  { label: "Company Incorporation", value: "Private Limited Company Registration" },
+  { label: "GST & Tax", value: "GST Registration" },
+  { label: "FSSAI License", value: "FSSAI Registration" },
+  { label: "Trademark & IP", value: "Trademark Registration" },
+  { label: "Legal Drafting", value: "Drafting and Filing" },
+  { label: "Website Setup", value: "Create Your Website" },
+];
 
 export default function EnquiryForm({
   defaultService = "",
@@ -113,26 +121,35 @@ export default function EnquiryForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {showReasonPreview && (
-        <div className="flex items-center gap-3.5 border border-[#E2DDD5] bg-[#F6F2EC] p-2.5">
-          <div className="relative h-14 w-22 shrink-0 overflow-hidden border border-[#E2DDD5] bg-[#24252B] sm:h-16 sm:w-24">
-            <Image
-              src={selectedMedia.image}
-              alt={selectedMedia.alt}
-              fill
-              sizes="120px"
-              className="object-cover"
-            />
-          </div>
-          <div className="min-w-0 pr-1">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#722F43]">
+        <div className="space-y-2 border-b border-[#E2E8F0] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1E3A8A]">
+              Quick Select Practice Area
+            </span>
+            <span className="text-xs font-medium text-[#64748B]">
               {selectedMedia.categoryLabel}
             </span>
-            <p className="mt-0.5 truncate text-sm font-semibold text-[#24252B]">
-              {form.serviceRequired}
-            </p>
-            <p className="truncate text-xs text-[#77747A]">
-              {selectedMedia.caption}
-            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_SERVICE_PILLS.map((pill) => {
+              const active = form.serviceRequired === pill.value;
+              return (
+                <button
+                  key={pill.value}
+                  type="button"
+                  onClick={() =>
+                    setForm((prev) => ({ ...prev, serviceRequired: pill.value }))
+                  }
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] ${
+                    active
+                      ? "bg-[#112240] text-[#E5C76B]"
+                      : "border border-[#E2E8F0] bg-[#F8FAFC]/70 text-[#1E293B] hover:border-[#D4AF37] hover:bg-[#F8FAFC]"
+                  }`}
+                >
+                  {pill.label}
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
@@ -142,9 +159,9 @@ export default function EnquiryForm({
         <div>
           <label
             htmlFor={`fullName-${sourcePage}`}
-            className="mb-1.5 block text-sm font-medium text-[#24252B]"
+            className="mb-1.5 block text-sm font-medium text-[#112240]"
           >
-            Full Name <span className="text-[#722F43]">*</span>
+            Full Name <span className="text-[#1E3A8A]">*</span>
           </label>
           <input
             id={`fullName-${sourcePage}`}
@@ -155,16 +172,16 @@ export default function EnquiryForm({
             value={form.fullName}
             onChange={handleChange}
             placeholder="Enter your full name"
-            className="w-full rounded-sm border border-[#E2DDD5] bg-white px-3.5 py-2.5 text-[15px] text-[#34343A] placeholder:text-[#77747A]/60 transition-colors focus:border-[#722F43] focus:outline-none focus:ring-1 focus:ring-[#722F43]"
+            className="w-full rounded-sm border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[15px] text-[#1E293B] placeholder:text-[#64748B]/60 transition-colors focus:border-[#1E3A8A] focus:outline-none focus:ring-1 focus:ring-[#1E3A8A]"
           />
         </div>
 
         <div>
           <label
             htmlFor={`email-${sourcePage}`}
-            className="mb-1.5 block text-sm font-medium text-[#24252B]"
+            className="mb-1.5 block text-sm font-medium text-[#112240]"
           >
-            Email Address <span className="text-[#722F43]">*</span>
+            Email Address <span className="text-[#1E3A8A]">*</span>
           </label>
           <input
             id={`email-${sourcePage}`}
@@ -175,7 +192,7 @@ export default function EnquiryForm({
             value={form.email}
             onChange={handleChange}
             placeholder="you@company.com"
-            className="w-full rounded-sm border border-[#E2DDD5] bg-white px-3.5 py-2.5 text-[15px] text-[#34343A] placeholder:text-[#77747A]/60 transition-colors focus:border-[#722F43] focus:outline-none focus:ring-1 focus:ring-[#722F43]"
+            className="w-full rounded-sm border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[15px] text-[#1E293B] placeholder:text-[#64748B]/60 transition-colors focus:border-[#1E3A8A] focus:outline-none focus:ring-1 focus:ring-[#1E3A8A]"
           />
         </div>
       </div>
@@ -184,9 +201,9 @@ export default function EnquiryForm({
         <div>
           <label
             htmlFor={`phone-${sourcePage}`}
-            className="mb-1.5 block text-sm font-medium text-[#24252B]"
+            className="mb-1.5 block text-sm font-medium text-[#112240]"
           >
-            Phone Number <span className="text-[#722F43]">*</span>
+            Phone Number <span className="text-[#1E3A8A]">*</span>
           </label>
           <input
             id={`phone-${sourcePage}`}
@@ -197,16 +214,16 @@ export default function EnquiryForm({
             value={form.phone}
             onChange={handleChange}
             placeholder="+91 98XXXXXXXX"
-            className="w-full rounded-sm border border-[#E2DDD5] bg-white px-3.5 py-2.5 text-[15px] text-[#34343A] placeholder:text-[#77747A]/60 transition-colors focus:border-[#722F43] focus:outline-none focus:ring-1 focus:ring-[#722F43]"
+            className="w-full rounded-sm border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[15px] text-[#1E293B] placeholder:text-[#64748B]/60 transition-colors focus:border-[#1E3A8A] focus:outline-none focus:ring-1 focus:ring-[#1E3A8A]"
           />
         </div>
 
         <div>
           <label
             htmlFor={`serviceRequired-${sourcePage}`}
-            className="mb-1.5 block text-sm font-medium text-[#24252B]"
+            className="mb-1.5 block text-sm font-medium text-[#112240]"
           >
-            Service Required <span className="text-[#722F43]">*</span>
+            Service Required <span className="text-[#1E3A8A]">*</span>
           </label>
           <select
             id={`serviceRequired-${sourcePage}`}
@@ -214,7 +231,7 @@ export default function EnquiryForm({
             required
             value={form.serviceRequired}
             onChange={handleChange}
-            className="w-full rounded-sm border border-[#E2DDD5] bg-white px-3.5 py-2.5 text-[15px] text-[#34343A] transition-colors focus:border-[#722F43] focus:outline-none focus:ring-1 focus:ring-[#722F43]"
+            className="w-full rounded-sm border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[15px] text-[#1E293B] transition-colors focus:border-[#1E3A8A] focus:outline-none focus:ring-1 focus:ring-[#1E3A8A]"
           >
             {ALL_SERVICE_NAMES.map((service) => (
               <option key={service} value={service}>
@@ -228,7 +245,7 @@ export default function EnquiryForm({
       <div>
         <label
           htmlFor={`message-${sourcePage}`}
-          className="mb-1.5 block text-sm font-medium text-[#24252B]"
+          className="mb-1.5 block text-sm font-medium text-[#112240]"
         >
           Message
         </label>
@@ -239,16 +256,16 @@ export default function EnquiryForm({
           value={form.message}
           onChange={handleChange}
           placeholder="Briefly share your business structure, timeline, or compliance requirement..."
-          className="w-full rounded-sm border border-[#E2DDD5] bg-white px-3.5 py-2.5 text-[15px] text-[#34343A] placeholder:text-[#77747A]/60 transition-colors focus:border-[#722F43] focus:outline-none focus:ring-1 focus:ring-[#722F43]"
+          className="w-full rounded-sm border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[15px] text-[#1E293B] placeholder:text-[#64748B]/60 transition-colors focus:border-[#1E3A8A] focus:outline-none focus:ring-1 focus:ring-[#1E3A8A]"
         />
       </div>
 
       {status === "error" && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-sm border border-[#722F43]/40 bg-[#722F43]/8 px-4 py-3 text-sm text-[#5A2434]"
+          className="flex items-start gap-2.5 rounded-sm border border-[#1E3A8A]/40 bg-[#1E3A8A]/8 px-4 py-3 text-sm text-[#172554]"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#722F43]" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" />
           <span>{feedback}</span>
         </div>
       )}
@@ -256,14 +273,14 @@ export default function EnquiryForm({
       {status === "success" && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-sm border border-[#C6A477] bg-[#F6F2EC] px-4 py-3 text-sm text-[#24252B]"
+          className="flex items-start gap-2.5 rounded-sm border border-[#D4AF37] bg-[#F8FAFC] px-4 py-3 text-sm text-[#112240]"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#722F43]" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" />
           <div>
-            <p className="font-semibold text-[#24252B]">Enquiry Recorded</p>
-            <p className="mt-0.5 text-[#34343A]">{feedback}</p>
+            <p className="font-semibold text-[#112240]">Enquiry Recorded</p>
+            <p className="mt-0.5 text-[#1E293B]">{feedback}</p>
             {referenceId && (
-              <p className="mt-1 text-xs font-medium text-[#722F43]">
+              <p className="mt-1 text-xs font-medium text-[#1E3A8A]">
                 Reference ID: <span className="font-mono">{referenceId}</span>
               </p>
             )}
@@ -275,7 +292,7 @@ export default function EnquiryForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm bg-[#722F43] px-6 py-3.5 text-[14.5px] font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[#5A2434] disabled:cursor-not-allowed disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A477] focus-visible:ring-offset-2"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm bg-[#1E3A8A] px-6 py-3.5 text-[14.5px] font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[#172554] disabled:cursor-not-allowed disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2"
         >
           {status === "submitting" ? (
             <>
@@ -294,14 +311,14 @@ export default function EnquiryForm({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-sm border border-[#24252B]/25 bg-[#F6F2EC] px-5 py-3.5 text-[14.5px] font-semibold text-[#24252B] transition-colors duration-200 hover:border-[#722F43] hover:text-[#722F43]"
+          className="inline-flex items-center justify-center gap-2 rounded-sm border border-[#112240]/25 bg-[#F8FAFC] px-5 py-3.5 text-[14.5px] font-semibold text-[#112240] transition-colors duration-200 hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
         >
-          <MessageCircle className="h-4 w-4 text-[#722F43]" />
+          <MessageCircle className="h-4 w-4 text-[#1E3A8A]" />
           <span>WhatsApp Enquiry</span>
         </a>
       </div>
 
-      <p className="text-xs leading-relaxed text-[#77747A]">
+      <p className="text-xs leading-relaxed text-[#64748B]">
         Note: WebNest Legal Solutions is a private consultancy. This form collects your
         requirements so our advisors can assist you; it is not an official government
         registration form.

@@ -41,20 +41,23 @@ type FilterKey =
   | "trademark-ip"
   | "create-your-website";
 
-const FILTER_TABS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "All Practice Areas" },
-  { key: "start-business", label: "Start Business" },
-  { key: "filing-drafting", label: "Filing & Drafting" },
-  { key: "tax-compliance", label: "Tax & Compliance" },
-  { key: "trademark-ip", label: "Trademark & IP" },
-  { key: "create-your-website", label: "Create Your Website" },
+const FILTER_TABS: { key: FilterKey; label: string; count?: number }[] = [
+  { key: "all", label: "All Practice Areas", count: 22 },
+  { key: "start-business", label: "Start Business", count: 6 },
+  { key: "filing-drafting", label: "Filing & Drafting", count: 6 },
+  { key: "tax-compliance", label: "Tax & Compliance", count: 4 },
+  { key: "trademark-ip", label: "Trademark & IP", count: 5 },
+  { key: "create-your-website", label: "Create Your Website", count: 1 },
 ];
 
 const SERVICE_PRICE_MAP: Record<string, string> = Object.fromEntries(
   SERVICES.map((s) => [`/${s.slug}/`, s.startingPrice])
 );
 
-const SERVICE_ICON_MAP: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
+const SERVICE_ICON_MAP: Record<
+  string,
+  React.ComponentType<{ className?: string; strokeWidth?: number }>
+> = {
   "/private-limited-company/": Building2,
   "/llp-registration/": Briefcase,
   "/one-person-company/": Landmark,
@@ -91,30 +94,34 @@ export default function PracticeAreasSection() {
   return (
     <section id="our-services" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+        {/* Top Split Editorial Typography Header (No image beside text) */}
         <SectionReveal>
-          <div className="flex flex-col justify-between gap-6 border-b border-[#E2DDD5] pb-10 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
+          <div className="grid grid-cols-1 items-end gap-6 border-b border-[#E2E8F0] pb-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
               <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-[#C6A477]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#722F43]">
+                <span className="h-px w-8 bg-[#D4AF37]" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1E3A8A]">
                   Practice Areas &amp; Services
                 </span>
               </div>
-              <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-[#24252B] sm:text-4xl lg:text-[44px]">
+              <h2 className="mt-3 font-serif text-3xl font-bold leading-[1.12] text-[#112240] sm:text-4xl lg:text-[44px]">
                 Structured Legal &amp; Compliance Assistance Across Every Stage.
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#77747A]">
-              Explore our complete directory by practice area. Each service page outlines
-              eligibility, required documents, process steps, and transparent consultancy fees.
-            </p>
+            <div className="lg:col-span-5 lg:pb-1">
+              <p className="text-sm leading-relaxed text-[#64748B] sm:text-[15px]">
+                Explore our full directory of business registrations, licenses, tax
+                filings, intellectual property protection, and website setup. Select any
+                service to view eligibility, document checklists, and transparent fees.
+              </p>
+            </div>
           </div>
 
           {/* Interactive Practice Area Filter Bar */}
           <div
             role="tablist"
             aria-label="Filter practice areas"
-            className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#F1F0EE] pb-6"
+            className="mt-8 flex flex-wrap items-center gap-2.5 border-b border-[#F1F5F9] pb-6"
           >
             {FILTER_TABS.map((tab) => {
               const selected = activeFilter === tab.key;
@@ -125,13 +132,22 @@ export default function PracticeAreasSection() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveFilter(tab.key)}
-                  className={`rounded-sm px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#722F43] sm:text-[13px] ${
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] sm:text-[13px] ${
                     selected
-                      ? "border border-[#722F43] bg-[#722F43] text-white"
-                      : "border border-[#E2DDD5] bg-[#F6F2EC]/60 text-[#24252B] hover:border-[#C6A477] hover:bg-[#F6F2EC]"
+                      ? "bg-[#1E3A8A] text-white shadow-sm"
+                      : "border border-[#E2E8F0] bg-[#F8FAFC]/70 text-[#112240] hover:border-[#D4AF37] hover:bg-[#F8FAFC]"
                   }`}
                 >
-                  {tab.label}
+                  <span>{tab.label}</span>
+                  {tab.count !== undefined && (
+                    <span
+                      className={`text-[11px] tabular-nums ${
+                        selected ? "text-[#E5C76B]" : "text-[#64748B]"
+                      }`}
+                    >
+                      {String(tab.count).padStart(2, "0")}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -145,87 +161,80 @@ export default function PracticeAreasSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.28, ease: EASE }}
-            className="mt-12 space-y-16"
+            className="mt-14 space-y-16"
           >
-            {/* 01. START BUSINESS — HORIZONTAL 12-COL EDITORIAL FEATURE */}
+            {/* 01. START BUSINESS â€” FULL-WIDTH ARCHITECTURAL 3-COLUMN SERVICE GRID */}
             {showBlock("start-business") && (
-              <div className="grid grid-cols-1 items-center gap-10 border-b border-[#E2DDD5] pb-16 lg:grid-cols-12 lg:gap-12">
-                <div className="lg:col-span-5">
-                  <div className="relative pb-3 pr-3">
-                    <div
-                      aria-hidden="true"
-                      className="absolute bottom-0 right-0 left-3 top-3 border border-[#C6A477]/70"
-                    />
-                    <div className="group relative aspect-[4/3] w-full overflow-hidden border border-[#E2DDD5] bg-[#24252B]">
-                      <Image
-                        src="/images/about-consultancy.jpg"
-                        alt="Advisors reviewing business incorporation and corporate registration documents"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 480px"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
+              <div className="border-b border-[#E2E8F0] pb-16">
+                <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+                  <div className="lg:col-span-6">
+                    <div className="flex items-center gap-3">
+                      <span className="font-serif text-4xl font-bold text-[#D4AF37]">
+                        01
+                      </span>
+                      <div>
+                        <span className="block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#1E3A8A]">
+                          Entity Incorporation
+                        </span>
+                        <h3 className="font-serif text-2xl font-bold tracking-tight text-[#112240] sm:text-3xl">
+                          {catStart.title}
+                        </h3>
+                      </div>
                     </div>
+                  </div>
+                  <div className="lg:col-span-6">
+                    <p className="text-[15px] leading-relaxed text-[#64748B]">
+                      {catStart.shortDescription}
+                    </p>
                   </div>
                 </div>
 
-                <div className="lg:col-span-7">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-baseline gap-3.5">
-                      <span className="font-serif text-4xl font-bold text-[#C6A477]">01.</span>
-                      <h3 className="font-serif text-2xl font-bold tracking-tight text-[#24252B] sm:text-3xl">
-                        {catStart.title}
-                      </h3>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#E2DDD5] bg-[#F6F2EC] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#722F43]">
-                      <Building2 className="h-3.5 w-3.5 text-[#C6A477]" />
-                      <span>Entity Incorporation</span>
-                    </span>
-                  </div>
-
-                  <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#77747A]">
-                    {catStart.shortDescription}
-                  </p>
-
-                  <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    {catStart.services.map((svc) => {
-                      const SvcIcon = SERVICE_ICON_MAP[svc.href] || Building2;
-                      const price = SERVICE_PRICE_MAP[svc.href];
-                      return (
-                        <Link
-                          key={svc.href}
-                          href={svc.href}
-                          className="group/card flex items-center justify-between gap-3 rounded-sm border border-[#E2DDD5] bg-[#F6F2EC]/45 px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C6A477] hover:bg-white hover:shadow-[0_10px_24px_rgba(36,37,43,0.06)]"
-                        >
-                          <div className="flex min-w-0 items-center gap-3">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#E2DDD5] bg-white text-[#722F43] transition-colors group-hover/card:border-[#722F43] group-hover/card:bg-[#722F43] group-hover/card:text-white">
-                              <SvcIcon className="h-4 w-4" strokeWidth={1.7} />
-                            </div>
-                            <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-[#24252B] transition-colors group-hover/card:text-[#722F43]">
-                                {svc.label}
-                              </p>
-                              {price && (
-                                <p className="text-[11.5px] font-medium text-[#77747A] tabular-nums">
-                                  From {price}
-                                </p>
-                              )}
-                            </div>
+                <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {catStart.services.map((svc, index) => {
+                    const SvcIcon = SERVICE_ICON_MAP[svc.href] || Building2;
+                    const price = SERVICE_PRICE_MAP[svc.href];
+                    return (
+                      <Link
+                        key={svc.href}
+                        href={svc.href}
+                        className="group flex flex-col justify-between border border-[#E2E8F0] bg-[#F8FAFC]/45 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-white hover:shadow-[0_14px_30px_rgba(10,25,47,0.06)]"
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[#E2E8F0] bg-white text-[#1E3A8A] transition-colors duration-200 group-hover:border-[#1E3A8A] group-hover:bg-[#1E3A8A] group-hover:text-white">
+                            <SvcIcon className="h-4.5 w-4.5" strokeWidth={1.6} />
                           </div>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-[#C6A477] transition-transform duration-200 group-hover/card:translate-x-1 group-hover/card:text-[#722F43]" />
-                        </Link>
-                      );
-                    })}
-                  </div>
+                          <span className="font-serif text-sm font-semibold text-[#D4AF37]">
+                            01.{index + 1}
+                          </span>
+                        </div>
+
+                        <div className="mt-6">
+                          <h4 className="font-serif text-lg font-bold text-[#112240] transition-colors group-hover:text-[#1E3A8A]">
+                            {svc.label}
+                          </h4>
+                          <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0]/80 pt-3.5 text-xs">
+                            <span className="font-semibold text-[#64748B] tabular-nums">
+                              {price ? `Starting ${price}` : "Consultancy"}
+                            </span>
+                            <span className="inline-flex items-center gap-1 font-semibold text-[#1E3A8A]">
+                              <span>View Details</span>
+                              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             )}
 
-            {/* 02. FILING & DRAFTING + 03. TAX & COMPLIANCE — ASYMMETRIC ARCHITECTURAL SPLIT */}
+            {/* 02. FILING & DRAFTING + 03. TAX & COMPLIANCE â€” ARCHITECTURAL DUAL LEDGER (NO SIDE IMAGE CLUTTER) */}
             {(showBlock("filing-drafting") || showBlock("tax-compliance")) && (
               <div
-                className={`grid grid-cols-1 gap-12 border-b border-[#E2DDD5] pb-16 ${
+                className={`grid grid-cols-1 gap-10 border-b border-[#E2E8F0] pb-16 ${
                   showBlock("filing-drafting") && showBlock("tax-compliance")
-                    ? "lg:grid-cols-12 lg:gap-0"
+                    ? "lg:grid-cols-12"
                     : ""
                 }`}
               >
@@ -233,128 +242,58 @@ export default function PracticeAreasSection() {
                 {showBlock("filing-drafting") && (
                   <div
                     className={
-                      showBlock("tax-compliance")
-                        ? "lg:col-span-7 lg:border-r lg:border-[#E2DDD5] lg:pr-12"
-                        : ""
+                      showBlock("tax-compliance") ? "lg:col-span-7" : ""
                     }
                   >
-                    <div className="group relative aspect-[16/9] w-full overflow-hidden border border-[#E2DDD5] bg-[#24252B]">
-                      <Image
-                        src="/images/service-filing-drafting.jpg"
-                        alt="Commercial licensing and FSSAI food business compliance desk"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 660px"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
-                    </div>
-
-                    <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-baseline gap-3.5">
-                        <span className="font-serif text-4xl font-bold text-[#C6A477]">
-                          02.
-                        </span>
-                        <h3 className="font-serif text-2xl font-bold tracking-tight text-[#24252B] sm:text-3xl">
-                          {catFiling.title}
-                        </h3>
-                      </div>
-                      <FileCheck2 className="h-5 w-5 text-[#722F43]" strokeWidth={1.6} />
-                    </div>
-                    <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#77747A]">
-                      {catFiling.shortDescription}
-                    </p>
-
-                    <ul className="mt-6 grid grid-cols-1 gap-x-6 border-t border-[#E2DDD5] sm:grid-cols-2">
-                      {catFiling.services.map((svc) => {
-                        const SvcIcon = SERVICE_ICON_MAP[svc.href] || FileCheck2;
-                        const price = SERVICE_PRICE_MAP[svc.href];
-                        return (
-                          <li key={svc.href} className="border-b border-[#F1F0EE]">
-                            <Link
-                              href={svc.href}
-                              className="group/link flex items-center justify-between gap-2 py-3.5 text-sm font-medium text-[#34343A] transition-colors hover:text-[#722F43]"
-                            >
-                              <span className="flex min-w-0 items-center gap-2.5">
-                                <SvcIcon
-                                  className="h-4 w-4 shrink-0 text-[#C6A477] transition-colors group-hover/link:text-[#722F43]"
-                                  strokeWidth={1.7}
-                                />
-                                <span className="truncate">{svc.label}</span>
-                              </span>
-                              <span className="flex shrink-0 items-center gap-2">
-                                {price && (
-                                  <span className="text-[11px] font-medium text-[#77747A] tabular-nums">
-                                    {price}
-                                  </span>
-                                )}
-                                <ArrowRight className="h-3.5 w-3.5 text-[#C6A477] transition-transform duration-200 group-hover/link:translate-x-1 group-hover/link:text-[#722F43]" />
-                              </span>
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                )}
-
-                {/* 03. TAX & COMPLIANCE */}
-                {showBlock("tax-compliance") && (
-                  <div
-                    className={
-                      showBlock("filing-drafting")
-                        ? "lg:col-span-5 lg:pl-12 lg:pt-6"
-                        : ""
-                    }
-                  >
-                    <div className="rounded-sm border border-[#E2DDD5] bg-[#F6F2EC]/65 p-6 sm:p-7">
-                      <div className="group relative aspect-[16/10] w-full overflow-hidden border border-[#E2DDD5] bg-[#24252B]">
-                        <Image
-                          src="/images/service-tax-compliance.jpg"
-                          alt="GST registration, tax returns, and legal compliance workspace"
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 460px"
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    <div className="h-full border border-[#E2E8F0] bg-white p-7 sm:p-9">
+                      <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-6">
+                        <div className="flex items-center gap-3.5">
+                          <span className="font-serif text-4xl font-bold text-[#D4AF37]">
+                            02
+                          </span>
+                          <div>
+                            <span className="block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#1E3A8A]">
+                              Licenses &amp; Registrations
+                            </span>
+                            <h3 className="font-serif text-2xl font-bold tracking-tight text-[#112240]">
+                              {catFiling.title}
+                            </h3>
+                          </div>
+                        </div>
+                        <FileCheck2
+                          className="h-5 w-5 shrink-0 text-[#1E3A8A]"
+                          strokeWidth={1.6}
                         />
                       </div>
 
-                      <div className="mt-6 flex items-center justify-between gap-3">
-                        <div className="flex items-baseline gap-3">
-                          <span className="font-serif text-4xl font-bold text-[#C6A477]">
-                            03.
-                          </span>
-                          <h3 className="font-serif text-2xl font-bold tracking-tight text-[#24252B]">
-                            {catTax.title}
-                          </h3>
-                        </div>
-                        <Calculator className="h-5 w-5 text-[#722F43]" strokeWidth={1.6} />
-                      </div>
-                      <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#77747A]">
-                        {catTax.shortDescription}
+                      <p className="mt-4 text-[14.5px] leading-relaxed text-[#64748B]">
+                        {catFiling.shortDescription}
                       </p>
 
-                      <ul className="mt-6 space-y-2.5">
-                        {catTax.services.map((svc) => {
-                          const SvcIcon = SERVICE_ICON_MAP[svc.href] || Calculator;
+                      <ul className="mt-6 divide-y divide-[#F1F5F9] border-t border-[#E2E8F0]">
+                        {catFiling.services.map((svc) => {
+                          const SvcIcon = SERVICE_ICON_MAP[svc.href] || FileCheck2;
                           const price = SERVICE_PRICE_MAP[svc.href];
                           return (
                             <li key={svc.href}>
                               <Link
                                 href={svc.href}
-                                className="group/item flex items-center justify-between gap-3 rounded-sm border border-[#E2DDD5] bg-white px-4 py-3 text-sm font-semibold text-[#24252B] transition-all duration-200 hover:border-[#722F43] hover:text-[#722F43]"
+                                className="group flex items-center justify-between gap-3 py-4 text-sm font-semibold text-[#112240] transition-colors hover:text-[#1E3A8A]"
                               >
-                                <span className="flex items-center gap-2.5">
+                                <span className="flex min-w-0 items-center gap-3">
                                   <SvcIcon
-                                    className="h-4 w-4 text-[#C6A477] transition-colors group-hover/item:text-[#722F43]"
+                                    className="h-4 w-4 shrink-0 text-[#D4AF37] transition-colors group-hover:text-[#1E3A8A]"
                                     strokeWidth={1.7}
                                   />
-                                  <span>{svc.label}</span>
+                                  <span className="truncate">{svc.label}</span>
                                 </span>
-                                <span className="flex items-center gap-2">
+                                <span className="flex shrink-0 items-center gap-3">
                                   {price && (
-                                    <span className="text-[11.5px] font-medium text-[#77747A] tabular-nums">
+                                    <span className="rounded-sm bg-[#F8FAFC] px-2.5 py-0.5 text-[11.5px] font-medium text-[#1E293B] tabular-nums">
                                       {price}
                                     </span>
                                   )}
-                                  <ArrowRight className="h-3.5 w-3.5 text-[#C6A477] transition-transform duration-200 group-hover/item:translate-x-1 group-hover/item:text-[#722F43]" />
+                                  <ArrowRight className="h-4 w-4 text-[#D4AF37] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#1E3A8A]" />
                                 </span>
                               </Link>
                             </li>
@@ -364,119 +303,262 @@ export default function PracticeAreasSection() {
                     </div>
                   </div>
                 )}
-              </div>
-            )}
 
-            {/* 04. TRADEMARK & IP — REFINED DARK LUXURY EDITORIAL BLOCK */}
-            {showBlock("trademark-ip") && (
-              <div className="border border-[#C6A477]/35 bg-[#24252B] p-7 text-white sm:p-10 lg:p-12">
-                <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                  <div className="order-2 lg:order-1 lg:col-span-7">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-baseline gap-3.5">
-                        <span className="font-serif text-4xl font-bold text-[#C6A477]">
-                          04.
-                        </span>
-                        <h3 className="font-serif text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                          {catTrademark.title}
-                        </h3>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 border border-[#C6A477]/40 bg-[#1A1B20] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DFC39D]">
-                        <ShieldCheck className="h-3.5 w-3.5 text-[#C6A477]" />
-                        <span>Brand Protection</span>
-                      </span>
-                    </div>
-
-                    <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#D4D1CC]">
-                      {catTrademark.shortDescription}
-                    </p>
-
-                    <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      {catTrademark.services.map((svc) => {
-                        const SvcIcon = SERVICE_ICON_MAP[svc.href] || ShieldCheck;
-                        const price = SERVICE_PRICE_MAP[svc.href];
-                        return (
-                          <Link
-                            key={svc.href}
-                            href={svc.href}
-                            className="group/dark flex items-center justify-between gap-3 rounded-sm border border-white/12 bg-[#1A1B20]/85 px-4 py-3.5 transition-all duration-200 hover:border-[#C6A477] hover:bg-[#1A1B20]"
-                          >
-                            <div className="flex min-w-0 items-center gap-3">
-                              <SvcIcon
-                                className="h-4 w-4 shrink-0 text-[#C6A477] transition-transform duration-200 group-hover/dark:scale-110"
-                                strokeWidth={1.7}
-                              />
-                              <div className="min-w-0">
-                                <p className="truncate text-sm font-semibold text-white transition-colors group-hover/dark:text-[#DFC39D]">
-                                  {svc.label}
-                                </p>
-                                {price && (
-                                  <p className="text-[11px] text-[#A39F9B] tabular-nums">
-                                    From {price}
-                                  </p>
-                                )}
-                              </div>
+                {/* 03. TAX & COMPLIANCE */}
+                {showBlock("tax-compliance") && (
+                  <div
+                    className={
+                      showBlock("filing-drafting") ? "lg:col-span-5" : ""
+                    }
+                  >
+                    <div className="flex h-full flex-col justify-between border border-[#E2E8F0] bg-[#F8FAFC] p-7 sm:p-9">
+                      <div>
+                        <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-6">
+                          <div className="flex items-center gap-3.5">
+                            <span className="font-serif text-4xl font-bold text-[#D4AF37]">
+                              03
+                            </span>
+                            <div>
+                              <span className="block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#1E3A8A]">
+                                Taxation &amp; Legal Drafting
+                              </span>
+                              <h3 className="font-serif text-2xl font-bold tracking-tight text-[#112240]">
+                                {catTax.title}
+                              </h3>
                             </div>
-                            <ArrowRight className="h-4 w-4 shrink-0 text-[#C6A477] transition-transform duration-200 group-hover/dark:translate-x-1" />
-                          </Link>
-                        );
-                      })}
+                          </div>
+                          <Calculator
+                            className="h-5 w-5 shrink-0 text-[#1E3A8A]"
+                            strokeWidth={1.6}
+                          />
+                        </div>
+
+                        <p className="mt-4 text-[14.5px] leading-relaxed text-[#64748B]">
+                          {catTax.shortDescription}
+                        </p>
+
+                        <ul className="mt-6 space-y-3">
+                          {catTax.services.map((svc) => {
+                            const SvcIcon = SERVICE_ICON_MAP[svc.href] || Calculator;
+                            const price = SERVICE_PRICE_MAP[svc.href];
+                            return (
+                              <li key={svc.href}>
+                                <Link
+                                  href={svc.href}
+                                  className="group flex items-center justify-between gap-3 border border-[#E2E8F0] bg-white px-4 py-3.5 text-sm font-semibold text-[#112240] transition-all duration-200 hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+                                >
+                                  <span className="flex items-center gap-3">
+                                    <SvcIcon
+                                      className="h-4 w-4 text-[#D4AF37] transition-colors group-hover:text-[#1E3A8A]"
+                                      strokeWidth={1.7}
+                                    />
+                                    <span>{svc.label}</span>
+                                  </span>
+                                  <span className="flex items-center gap-2.5">
+                                    {price && (
+                                      <span className="text-[11.5px] font-medium text-[#64748B] tabular-nums">
+                                        {price}
+                                      </span>
+                                    )}
+                                    <ArrowRight className="h-3.5 w-3.5 text-[#D4AF37] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#1E3A8A]" />
+                                  </span>
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+
+                      <div className="mt-7 border-t border-[#E2E8F0] pt-5">
+                        <Link
+                          href={catTax.anchorSlug}
+                          className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3A8A]"
+                        >
+                          <span>Start Tax &amp; Compliance Consultation</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 04. TRADEMARK & IP â€” ATMOSPHERIC FULL-BLEED CHARCOAL LUXURY SHOWCASE */}
+            {showBlock("trademark-ip") && (
+              <div className="relative overflow-hidden border border-[#D4AF37]/35 bg-[#112240] p-7 text-white sm:p-10 lg:p-14">
+                {/* Subtle atmospheric background texture (not side-by-side) */}
+                <div className="pointer-events-none absolute inset-0 opacity-20">
+                  <Image
+                    src="/images/webnest-photo-02.jpg"
+                    alt=""
+                    fill
+                    sizes="1240px"
+                    className="object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-[#112240]/80" />
+                </div>
+
+                <div className="relative z-10">
+                  <div className="grid grid-cols-1 items-end gap-6 border-b border-[#D4AF37]/30 pb-8 lg:grid-cols-12">
+                    <div className="lg:col-span-6">
+                      <div className="flex items-center gap-3.5">
+                        <span className="font-serif text-4xl font-bold text-[#D4AF37]">
+                          04
+                        </span>
+                        <div>
+                          <span className="block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#E5C76B]">
+                            Brand &amp; Creative Protection
+                          </span>
+                          <h3 className="font-serif text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                            {catTrademark.title}
+                          </h3>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="lg:col-span-6">
+                      <p className="text-[15px] leading-relaxed text-[#8892B0]">
+                        {catTrademark.shortDescription}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="order-1 lg:order-2 lg:col-span-5">
-                    <div className="group relative aspect-[4/3] w-full overflow-hidden border border-[#C6A477]/45 bg-[#1A1B20]">
-                      <Image
-                        src="/images/service-trademark-ip.jpg"
-                        alt="Intellectual property and trademark registration desk with legal volumes"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 480px"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
-                    </div>
+                  <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {catTrademark.services.map((svc) => {
+                      const SvcIcon = SERVICE_ICON_MAP[svc.href] || ShieldCheck;
+                      const price = SERVICE_PRICE_MAP[svc.href];
+                      return (
+                        <Link
+                          key={svc.href}
+                          href={svc.href}
+                          className="group flex flex-col justify-between border border-white/14 bg-[#0A192F]/88 p-5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-[#0A192F]"
+                        >
+                          <div className="flex items-center justify-between gap-3">
+                            <SvcIcon
+                              className="h-5 w-5 text-[#D4AF37] transition-transform duration-200 group-hover:scale-110"
+                              strokeWidth={1.6}
+                            />
+                            {price && (
+                              <span className="text-xs font-medium text-[#E5C76B] tabular-nums">
+                                From {price}
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-5 flex items-center justify-between gap-2">
+                            <span className="font-serif text-lg font-semibold text-white transition-colors group-hover:text-[#E5C76B]">
+                              {svc.label}
+                            </span>
+                            <ArrowRight className="h-4 w-4 shrink-0 text-[#D4AF37] transition-transform duration-200 group-hover:translate-x-1" />
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
             )}
 
-            {/* 05. CREATE YOUR WEBSITE — BESPOKE DIGITAL BRANDING FEATURE */}
+            {/* 05. CREATE YOUR WEBSITE â€” FULL-WIDTH ATMOSPHERIC BANNER + CURATED IMAGE GALLERY */}
             {showBlock("create-your-website") && (
-              <div className="grid grid-cols-1 items-center border border-[#E2DDD5] bg-[#F6F2EC] lg:grid-cols-12">
-                <div className="p-8 sm:p-10 lg:col-span-7">
-                  <div className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#722F43]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#C6A477]" />
-                    <span>05 • Digital Brand Presence</span>
+              <div className="space-y-8">
+                <div className="relative overflow-hidden border border-[#E2E8F0] bg-[#112240] p-8 text-white sm:p-12">
+                  <div className="pointer-events-none absolute inset-0 opacity-30">
+                    <Image
+                      src="/images/webnest-photo-06.jpg"
+                      alt=""
+                      fill
+                      sizes="1240px"
+                      className="object-cover object-center"
+                    />
+                    <div className="absolute inset-0 bg-[#112240]/78" />
                   </div>
-                  <h3 className="mt-3 font-serif text-2xl font-bold text-[#24252B] sm:text-3xl">
-                    Create Your Website With WebNest Legal Solutions
-                  </h3>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#77747A] sm:text-[15px]">
-                    Build an authoritative, mobile-responsive, SEO-structured business
-                    website alongside your company incorporation, GST setup, and trademark
-                    protection.
-                  </p>
-                  <div className="mt-6 flex flex-wrap items-center gap-4">
-                    <Link
-                      href="/create-your-website/"
-                      className="inline-flex items-center gap-2 rounded-sm bg-[#722F43] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#5A2434]"
-                    >
-                      <span>Explore Website Creation</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                    <span className="text-xs font-medium text-[#77747A]">
-                      Custom Design • Responsive • SEO Foundations
-                    </span>
+
+                  <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+                    <div className="max-w-2xl">
+                      <div className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        <span>05 â€¢ Digital Brand Presence</span>
+                      </div>
+                      <h3 className="mt-3 font-serif text-2xl font-bold text-white sm:text-4xl">
+                        Create Your Website With WebNest Legal Solutions
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#8892B0] sm:text-base">
+                        Launch an authoritative, mobile-responsive, SEO-structured
+                        corporate website alongside your company incorporation, GST
+                        setup, and trademark protection.
+                      </p>
+                    </div>
+
+                    <div className="shrink-0">
+                      <Link
+                        href="/create-your-website/"
+                        className="group inline-flex items-center gap-2.5 rounded-sm bg-[#1E3A8A] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#172554]"
+                      >
+                        <span>Explore Website Creation</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
-                <div className="group relative h-60 w-full overflow-hidden border-t border-[#E2DDD5] lg:col-span-5 lg:h-full lg:min-h-[260px] lg:border-l lg:border-t-0">
-                  <Image
-                    src="/images/service-website-design.jpg"
-                    alt="Modern corporate website design workspace"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
+
+                {/* Curated 3-Card Visual Practice Showcase (Image Cards with Bottom Overlay Labels â€” NOT side-by-side text) */}
+                {activeFilter === "all" && (
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                    <div className="group relative aspect-[4/3] overflow-hidden border border-[#E2E8F0] bg-[#112240]">
+                      <Image
+                        src="/images/webnest-photo-01.jpg"
+                        alt="Business incorporation and family enterprise consultation"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-[#0A192F]/82 px-5 py-4 text-white backdrop-blur-[2px]">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4AF37]">
+                          Incorporation &amp; Structuring
+                        </p>
+                        <p className="mt-0.5 font-serif text-base font-semibold">
+                          Pvt Ltd, LLP, OPC &amp; Section 8
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="group relative aspect-[4/3] overflow-hidden border border-[#E2E8F0] bg-[#112240]">
+                      <Image
+                        src="/images/webnest-photo-07.jpg"
+                        alt="Corporate advisory team reviewing compliance filings"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-[#0A192F]/82 px-5 py-4 text-white backdrop-blur-[2px]">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4AF37]">
+                          Licensing &amp; Regulatory
+                        </p>
+                        <p className="mt-0.5 font-serif text-base font-semibold">
+                          FSSAI, Trade License, Startup India &amp; Udyam
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="group relative aspect-[4/3] overflow-hidden border border-[#E2E8F0] bg-[#112240]">
+                      <Image
+                        src="/images/webnest-photo-11.jpg"
+                        alt="Legal drafting desk with contract and fountain pen"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-[#0A192F]/82 px-5 py-4 text-white backdrop-blur-[2px]">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4AF37]">
+                          Drafting, Tax &amp; IP
+                        </p>
+                        <p className="mt-0.5 font-serif text-base font-semibold">
+                          GST, ITR, Legal Contracts &amp; Trademarks
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </motion.div>

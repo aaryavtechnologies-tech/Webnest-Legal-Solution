@@ -137,16 +137,16 @@ export default function ServiceSearchBar() {
 
   return (
     <div ref={containerRef} className="relative mx-auto max-w-[1240px]">
-      <div className="border border-[#E2DDD5] bg-white px-5 py-5 sm:px-8 sm:py-6">
+      <div className="border border-[#E2E8F0] bg-white px-5 py-5 sm:px-8 sm:py-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
           <div className="shrink-0">
             <label
               htmlFor="home-service-search"
-              className="font-serif text-lg font-bold text-[#24252B]"
+              className="font-serif text-lg font-bold text-[#112240]"
             >
               Find the Service You Need
             </label>
-            <p className="text-xs text-[#77747A]">
+            <p className="text-xs text-[#64748B]">
               Search across registration, licensing, tax &amp; IP
             </p>
           </div>
@@ -154,7 +154,7 @@ export default function ServiceSearchBar() {
           <div className="relative flex-1">
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#722F43]"
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1E3A8A]"
             />
             <input
               id="home-service-search"
@@ -171,8 +171,8 @@ export default function ServiceSearchBar() {
                 setIsFocused(true);
               }}
               onKeyDown={handleKeyDown}
-              placeholder="Try “Private Limited”, “GST Registration”, “FSSAI”, “Trademark”, or “ITR”..."
-              className="w-full rounded-sm border border-[#E2DDD5] bg-[#F6F2EC]/55 py-3 pl-11 pr-10 text-[15px] text-[#34343A] placeholder:text-[#77747A]/70 transition-colors focus:border-[#722F43] focus:bg-white focus:outline-none"
+              placeholder="Try â€œPrivate Limitedâ€, â€œGST Registrationâ€, â€œFSSAIâ€, â€œTrademarkâ€, or â€œITRâ€..."
+              className="w-full rounded-sm border border-[#E2E8F0] bg-[#F8FAFC]/55 py-3 pl-11 pr-10 text-[15px] text-[#1E293B] placeholder:text-[#64748B]/70 transition-colors focus:border-[#1E3A8A] focus:bg-white focus:outline-none"
             />
 
             {query && (
@@ -183,7 +183,7 @@ export default function ServiceSearchBar() {
                   setActiveIndex(-1);
                 }}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm p-1 text-[#77747A] transition-colors hover:bg-[#F1F0EE] hover:text-[#24252B]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm p-1 text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#112240]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -192,16 +192,16 @@ export default function ServiceSearchBar() {
         </div>
 
         {/* Quick Popular Service Shortcuts */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#F1F0EE] pt-3.5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C6A477]">
-            <Sparkles className="h-3 w-3 text-[#C6A477]" />
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#F1F5F9] pt-3.5">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D4AF37]">
+            <Sparkles className="h-3 w-3 text-[#D4AF37]" />
             Popular
           </span>
           {QUICK_PICKS.map((pick) => (
             <Link
               key={pick.href}
               href={pick.href}
-              className="text-xs font-medium text-[#34343A] underline-offset-4 transition-colors hover:text-[#722F43] hover:underline"
+              className="text-xs font-medium text-[#1E293B] underline-offset-4 transition-colors hover:text-[#1E3A8A] hover:underline"
             >
               {pick.label}
             </Link>
@@ -215,10 +215,10 @@ export default function ServiceSearchBar() {
           id="service-search-listbox"
           role="listbox"
           aria-label="Matching legal and compliance services"
-          className="absolute inset-x-0 top-full z-30 mt-1 max-h-[380px] overflow-y-auto rounded-sm border border-[#E2DDD5] bg-white shadow-[0_16px_36px_rgba(36,37,43,0.12)]"
+          className="absolute inset-x-0 top-full z-30 mt-1 max-h-[380px] overflow-y-auto rounded-sm border border-[#E2E8F0] bg-white shadow-[0_16px_36px_rgba(10,25,47,0.12)]"
         >
           {results.length > 0 ? (
-            <ul className="divide-y divide-[#F1F0EE] py-1">
+            <ul className="divide-y divide-[#F1F5F9] py-1">
               {results.map((item, idx) => {
                 const isSelected = idx === activeIndex;
                 return (
@@ -231,28 +231,28 @@ export default function ServiceSearchBar() {
                       href={item.href}
                       onClick={() => setIsFocused(false)}
                       className={`flex items-center justify-between gap-4 px-5 py-3.5 transition-colors ${
-                        isSelected ? "bg-[#F6F2EC]" : "hover:bg-[#F6F2EC]"
+                        isSelected ? "bg-[#F8FAFC]" : "hover:bg-[#F8FAFC]"
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[15px] font-semibold text-[#24252B]">
+                          <span className="text-[15px] font-semibold text-[#112240]">
                             {item.title}
                           </span>
-                          <span className="rounded-full bg-[#24252B]/8 px-2.5 py-0.5 text-[11px] font-medium text-[#722F43]">
+                          <span className="rounded-full bg-[#112240]/8 px-2.5 py-0.5 text-[11px] font-medium text-[#1E3A8A]">
                             {item.category}
                           </span>
                         </div>
-                        <p className="mt-0.5 truncate text-xs text-[#77747A]">
+                        <p className="mt-0.5 truncate text-xs text-[#64748B]">
                           {item.summary}
                         </p>
                       </div>
 
                       <div className="flex shrink-0 items-center gap-3">
-                        <span className="hidden text-xs font-semibold text-[#24252B] tabular-nums sm:inline">
+                        <span className="hidden text-xs font-semibold text-[#112240] tabular-nums sm:inline">
                           {item.startingPrice}
                         </span>
-                        <ArrowRight className="h-4 w-4 text-[#C6A477]" />
+                        <ArrowRight className="h-4 w-4 text-[#D4AF37]" />
                       </div>
                     </Link>
                   </li>
@@ -261,16 +261,16 @@ export default function ServiceSearchBar() {
             </ul>
           ) : (
             <div className="px-6 py-7 text-center">
-              <p className="text-sm font-semibold text-[#24252B]">
+              <p className="text-sm font-semibold text-[#112240]">
                 No exact service match found for &ldquo;{query.trim()}&rdquo;
               </p>
-              <p className="mt-1 text-xs text-[#77747A]">
+              <p className="mt-1 text-xs text-[#64748B]">
                 Our consultancy team handles custom compliance &amp; legal requirements too.
               </p>
               <a
                 href="#contact-enquiry"
                 onClick={() => setIsFocused(false)}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-sm bg-[#24252B] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#722F43]"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-sm bg-[#112240] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E3A8A]"
               >
                 <span>Ask Our Experts</span>
                 <ArrowRight className="h-3.5 w-3.5" />

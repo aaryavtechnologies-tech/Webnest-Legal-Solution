@@ -58,38 +58,38 @@ export default function FaqSection() {
           <SectionReveal className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-[#C6A477]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#722F43]">
+                <span className="h-px w-8 bg-[#D4AF37]" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1E3A8A]">
                   Frequently Asked Questions
                 </span>
               </div>
-              <h2 className="mt-4 font-serif text-3xl font-bold leading-snug text-[#24252B] sm:text-4xl">
+              <h2 className="mt-4 font-serif text-3xl font-bold leading-snug text-[#112240] sm:text-4xl">
                 Clear Answers Before You Begin.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#77747A] sm:text-[15px]">
+              <p className="mt-4 text-sm leading-relaxed text-[#64748B] sm:text-[15px]">
                 Understand our consultancy workflow, fee transparency, documentation
                 support, and pan-India filing coordination.
               </p>
 
-              <div className="mt-8 border border-[#E2DDD5] bg-[#F6F2EC] p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#722F43]">
+              <div className="mt-8 border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1E3A8A]">
                   Have a Specific Question?
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#34343A]">
+                <p className="mt-2 text-sm leading-relaxed text-[#1E293B]">
                   Speak directly with our Kolkata advisory desk during business hours or
                   send an online enquiry.
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
                   <a
                     href={SITE_INFO.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#24252B] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#722F43]"
+                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#112240] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E3A8A]"
                   >
-                    <Phone className="h-3.5 w-3.5 text-[#C6A477]" />
+                    <Phone className="h-3.5 w-3.5 text-[#D4AF37]" />
                     <span>Call {SITE_INFO.phoneDisplay}</span>
                   </a>
                   <a
                     href="#contact-enquiry"
-                    className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#722F43] underline-offset-4 hover:underline"
+                    className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#1E3A8A] underline-offset-4 hover:underline"
                   >
                     <span>Send an Online Enquiry</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -101,7 +101,7 @@ export default function FaqSection() {
 
           {/* Right Sophisticated Accordions */}
           <SectionReveal delay={0.08} className="lg:col-span-8">
-            <div className="divide-y divide-[#E2DDD5] border-y border-[#E2DDD5]">
+            <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 const panelId = `faq-panel-${idx}`;
@@ -116,13 +116,13 @@ export default function FaqSection() {
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => setOpenIndex(isOpen ? null : idx)}
-                        className="group flex w-full items-start justify-between gap-6 py-5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#722F43]"
+                        className="group flex w-full items-start justify-between gap-6 py-5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
                       >
                         <span
                           className={`font-serif text-lg font-semibold leading-snug transition-colors sm:text-xl ${
                             isOpen
-                              ? "text-[#722F43]"
-                              : "text-[#24252B] group-hover:text-[#722F43]"
+                              ? "text-[#1E3A8A]"
+                              : "text-[#112240] group-hover:text-[#1E3A8A]"
                           }`}
                         >
                           {item.question}
@@ -131,8 +131,8 @@ export default function FaqSection() {
                           aria-hidden="true"
                           className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border transition-colors duration-200 ${
                             isOpen
-                              ? "border-[#722F43] bg-[#722F43] text-white"
-                              : "border-[#E2DDD5] bg-[#F6F2EC]/60 text-[#24252B] group-hover:border-[#C6A477]"
+                              ? "border-[#1E3A8A] bg-[#1E3A8A] text-white"
+                              : "border-[#E2E8F0] bg-[#F8FAFC]/60 text-[#112240] group-hover:border-[#D4AF37]"
                           }`}
                         >
                           {isOpen ? (
@@ -168,7 +168,7 @@ export default function FaqSection() {
                           transition={{ duration: 0.28, ease: EASE }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-6 pr-10 text-[15px] leading-relaxed text-[#77747A]">
+                          <p className="pb-6 pr-10 text-[15px] leading-relaxed text-[#64748B]">
                             {item.answer}
                           </p>
                         </motion.div>

@@ -122,8 +122,8 @@ export default function Header() {
   };
 
   const glassSurfaceClasses = isScrolled
-    ? "bg-[#24252B]/70 border-white/22 shadow-[inset_0_1px_0_rgba(255,255,255,0.24),inset_0_-1px_0_rgba(198,164,119,0.2),0_14px_38px_rgba(20,21,26,0.28)] backdrop-blur-xl backdrop-saturate-150"
-    : "bg-[#24252B]/84 border-[#C6A477]/32 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_10px_28px_rgba(20,21,26,0.18)] backdrop-blur-lg backdrop-saturate-125";
+    ? "bg-[#112240]/70 border-white/22 shadow-[inset_0_1px_0_rgba(255,255,255,0.24),inset_0_-1px_0_rgba(212,175,55,0.2),0_14px_38px_rgba(10,25,47,0.28)] backdrop-blur-xl backdrop-saturate-150"
+    : "bg-[#112240]/84 border-[#D4AF37]/32 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_10px_28px_rgba(10,25,47,0.18)] backdrop-blur-lg backdrop-saturate-125";
 
   return (
     <header
@@ -134,7 +134,7 @@ export default function Header() {
         {/* Left Floating Glass Pill: Original WebNest Logo */}
         <Link
           href="/"
-          className={`pointer-events-auto relative flex shrink-0 items-center overflow-hidden rounded-full border px-4 py-1.5 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A477] sm:px-5 ${glassSurfaceClasses}`}
+          className={`pointer-events-auto relative flex shrink-0 items-center overflow-hidden rounded-full border px-4 py-1.5 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] sm:px-5 ${glassSurfaceClasses}`}
           aria-label={`${SITE_INFO.brandName} - Home`}
         >
           {!prefersReduced && (
@@ -191,7 +191,7 @@ export default function Header() {
                     aria-expanded={isOpen}
                     aria-haspopup="true"
                     onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                    className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A477] xl:px-4 ${
+                    className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] xl:px-4 ${
                       highlighted
                         ? "text-white"
                         : "text-white/82 hover:text-white"
@@ -208,7 +208,7 @@ export default function Header() {
                         aria-hidden="true"
                         className={`absolute inset-0 rounded-full border ${
                           active || isOpen
-                            ? "border-[#C6A477]/50 bg-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                            ? "border-[#D4AF37]/50 bg-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
                             : "border-white/18 bg-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
                         }`}
                       />
@@ -217,9 +217,9 @@ export default function Header() {
                     <ChevronDown
                       className={`relative z-10 h-3.5 w-3.5 transition-transform duration-200 ${
                         isOpen
-                          ? "rotate-180 text-[#DFC39D]"
+                          ? "rotate-180 text-[#E5C76B]"
                           : active
-                            ? "text-[#DFC39D]"
+                            ? "text-[#E5C76B]"
                             : "text-white/65"
                       }`}
                       strokeWidth={2}
@@ -239,9 +239,9 @@ export default function Header() {
                         transition={{ duration: 0.18, ease: EASE }}
                         className="absolute left-0 top-full z-50 pt-3"
                       >
-                        <div className="w-[310px] overflow-hidden rounded-2xl border border-white/18 bg-[#24252B]/90 py-2 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_22px_48px_rgba(16,17,22,0.38)] backdrop-blur-2xl backdrop-saturate-150">
+                        <div className="w-[310px] overflow-hidden rounded-2xl border border-white/18 bg-[#112240]/90 py-2 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_22px_48px_rgba(10,25,47,0.38)] backdrop-blur-2xl backdrop-saturate-150">
                           <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-                            <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#C6A477]">
+                            <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#D4AF37]">
                               {item.label}
                             </span>
                             <span className="text-[10.5px] font-medium text-white/60">
@@ -261,16 +261,16 @@ export default function Header() {
                                     onClick={() => setOpenDropdown(null)}
                                     className={`group/item flex items-center justify-between px-4 py-2.5 text-[13.5px] font-medium transition-colors duration-150 ${
                                       subActive
-                                        ? "bg-[#722F43]/75 text-white"
-                                        : "text-white/88 hover:bg-white/10 hover:text-[#DFC39D]"
+                                        ? "bg-[#1E3A8A]/75 text-white"
+                                        : "text-white/88 hover:bg-white/10 hover:text-[#E5C76B]"
                                     }`}
                                   >
                                     <span>{sub.label}</span>
                                     <ArrowRight
                                       className={`h-3.5 w-3.5 transition-all duration-150 ${
                                         subActive
-                                          ? "translate-x-0 text-[#DFC39D] opacity-100"
-                                          : "-translate-x-1 text-[#C6A477] opacity-0 group-hover/item:translate-x-0 group-hover/item:opacity-100"
+                                          ? "translate-x-0 text-[#E5C76B] opacity-100"
+                                          : "-translate-x-1 text-[#D4AF37] opacity-0 group-hover/item:translate-x-0 group-hover/item:opacity-100"
                                       }`}
                                     />
                                   </Link>
@@ -307,11 +307,11 @@ export default function Header() {
               >
                 <Link
                   href={item.href || "/"}
-                  className={`relative inline-flex items-center rounded-full px-3.5 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A477] xl:px-4 ${
+                  className={`relative inline-flex items-center rounded-full px-3.5 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] xl:px-4 ${
                     isContact
                       ? linkActive
-                        ? "bg-[#722F43] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
-                        : "bg-[#F6F2EC] text-[#24252B] font-semibold hover:bg-white"
+                        ? "bg-[#1E3A8A] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
+                        : "bg-[#F8FAFC] text-[#112240] font-semibold hover:bg-white"
                       : highlighted
                         ? "text-white"
                         : "text-white/82 hover:text-white"
@@ -328,7 +328,7 @@ export default function Header() {
                       aria-hidden="true"
                       className={`absolute inset-0 rounded-full border ${
                         linkActive
-                          ? "border-[#C6A477]/50 bg-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                          ? "border-[#D4AF37]/50 bg-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
                           : "border-white/18 bg-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
                       }`}
                     />
@@ -347,7 +347,7 @@ export default function Header() {
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className={`pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border text-white transition-all duration-200 hover:border-[#C6A477] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A477] lg:hidden ${glassSurfaceClasses}`}
+          className={`pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border text-white transition-all duration-200 hover:border-[#D4AF37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] lg:hidden ${glassSurfaceClasses}`}
         >
           {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -362,7 +362,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="pointer-events-auto fixed inset-x-3 top-[78px] bottom-3 z-40 overflow-y-auto rounded-2xl border border-white/18 bg-[#24252B]/94 text-white shadow-[0_24px_54px_rgba(16,17,22,0.45)] backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
+            className="pointer-events-auto fixed inset-x-3 top-[78px] bottom-3 z-40 overflow-y-auto rounded-2xl border border-white/18 bg-[#112240]/94 text-white shadow-[0_24px_54px_rgba(10,25,47,0.45)] backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
           >
             <nav aria-label="Mobile Navigation" className="mx-auto max-w-lg px-5 py-6">
               <ul className="divide-y divide-white/10">
@@ -379,12 +379,12 @@ export default function Header() {
                           }
                           className="flex w-full items-center justify-between py-3 text-left text-[16px] font-semibold text-white"
                         >
-                          <span className={expanded ? "text-[#DFC39D]" : ""}>
+                          <span className={expanded ? "text-[#E5C76B]" : ""}>
                             {item.label}
                           </span>
                           <ChevronDown
                             className={`h-4 w-4 text-white/75 transition-transform duration-200 ${
-                              expanded ? "rotate-180 text-[#DFC39D]" : ""
+                              expanded ? "rotate-180 text-[#E5C76B]" : ""
                             }`}
                           />
                         </button>
@@ -409,7 +409,7 @@ export default function Header() {
                               transition={{ duration: 0.22, ease: EASE }}
                               className="overflow-hidden"
                             >
-                              <ul className="mb-3 space-y-1 border-l border-[#C6A477]/60 pl-4">
+                              <ul className="mb-3 space-y-1 border-l border-[#D4AF37]/60 pl-4">
                                 {item.items.map((sub) => {
                                   const subActive =
                                     pathname === sub.href ||
@@ -421,12 +421,12 @@ export default function Header() {
                                         onClick={() => setMobileMenuOpen(false)}
                                         className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-[14.5px] font-medium ${
                                           subActive
-                                            ? "bg-[#722F43]/70 text-white"
-                                            : "text-white/85 hover:bg-white/10 hover:text-[#DFC39D]"
+                                            ? "bg-[#1E3A8A]/70 text-white"
+                                            : "text-white/85 hover:bg-white/10 hover:text-[#E5C76B]"
                                         }`}
                                       >
                                         <span>{sub.label}</span>
-                                        <ArrowRight className="h-3.5 w-3.5 text-[#C6A477]" />
+                                        <ArrowRight className="h-3.5 w-3.5 text-[#D4AF37]" />
                                       </Link>
                                     </li>
                                   );
@@ -451,8 +451,8 @@ export default function Header() {
                         onClick={() => setMobileMenuOpen(false)}
                         className={`block py-3 text-[16px] font-semibold ${
                           linkActive
-                            ? "text-[#DFC39D]"
-                            : "text-white hover:text-[#DFC39D]"
+                            ? "text-[#E5C76B]"
+                            : "text-white hover:text-[#E5C76B]"
                         }`}
                       >
                         {item.label}
@@ -466,18 +466,18 @@ export default function Header() {
               <div className="mt-7 space-y-3 border-t border-white/12 pt-6">
                 <a
                   href={SITE_INFO.phoneHref}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#722F43] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5A2434]"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1E3A8A] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#172554]"
                 >
-                  <Phone className="h-4 w-4 text-[#DFC39D]" />
+                  <Phone className="h-4 w-4 text-[#E5C76B]" />
                   <span>Call {SITE_INFO.phoneDisplay}</span>
                 </a>
                 <a
                   href={SITE_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#C6A477]/50 bg-white/8 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/14"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/50 bg-white/8 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/14"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#C6A477]" />
+                  <MessageCircle className="h-4 w-4 text-[#D4AF37]" />
                   <span>WhatsApp Consultation</span>
                 </a>
               </div>

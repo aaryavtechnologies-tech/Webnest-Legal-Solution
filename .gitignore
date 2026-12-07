@@ -21,3 +21,6 @@ yarn-error.log*
 
 # Enquiries local runtime log
 /data/enquiries.json
+
+# TypeScript incremental build cache
+*.tsbuildinfo

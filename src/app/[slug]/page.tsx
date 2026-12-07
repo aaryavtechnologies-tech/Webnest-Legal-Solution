@@ -77,121 +77,107 @@ export default async function ServiceDetailPage({
 
   return (
     <div className="bg-white">
-      {/* Service Header Banner */}
-      <section className="relative overflow-hidden border-b border-[#C6A477]/35 bg-[#24252B] pt-24 pb-14 text-white sm:pt-28 sm:pb-20">
+      {/* Full-Bleed Architectural Service Header Banner */}
+      <section className="relative overflow-hidden border-b border-[#D4AF37]/35 bg-[#112240] pt-28 pb-16 text-white sm:pt-32 sm:pb-20">
+        <HeroImageReveal className="pointer-events-none absolute inset-0">
+          <Image
+            src={serviceMedia.image}
+            alt={serviceMedia.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-30"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-[#0A192F]/78" />
+        </HeroImageReveal>
+
         <div className="relative z-10 mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <HeroItem delay={0.02} yOffset={8}>
             <nav
               aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#D4D1CC]"
+              className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#8892B0]"
             >
               <Link href="/" className="transition-colors hover:text-white">
                 Home
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-[#C6A477]" />
-              <span className="text-[#DFC39D]">{service.categoryLabel}</span>
-              <ChevronRight className="h-3.5 w-3.5 text-[#C6A477]" />
+              <ChevronRight className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <span className="text-[#E5C76B]">{service.categoryLabel}</span>
+              <ChevronRight className="h-3.5 w-3.5 text-[#D4AF37]" />
               <span className="text-white">{service.shortTitle}</span>
             </nav>
           </HeroItem>
 
-          <div className="mt-7 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* Left Intro */}
-            <div className="lg:col-span-6">
-              <HeroItem delay={0.08} yOffset={10}>
-                <span className="inline-flex items-center gap-2 border border-[#C6A477]/45 bg-[#1A1B20] px-3.5 py-1 text-xs font-semibold tracking-wide text-[#DFC39D]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#C6A477]" />
-                  <span>{service.categoryLabel}</span>
+          <div className="mt-7 max-w-4xl">
+            <HeroItem delay={0.08} yOffset={10}>
+              <span className="inline-flex items-center gap-2 border border-[#D4AF37]/45 bg-[#0A192F]/90 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#E5C76B]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <span>{service.categoryLabel}</span>
+              </span>
+            </HeroItem>
+
+            <HeroItem delay={0.14} yOffset={14}>
+              <h1 className="mt-4 font-serif text-3xl font-bold leading-tight text-white sm:text-5xl lg:text-[52px]">
+                {service.name}
+              </h1>
+            </HeroItem>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 items-end gap-8 border-t border-white/15 pt-8 lg:grid-cols-12">
+            <HeroItem delay={0.2} yOffset={12} className="lg:col-span-6">
+              <p className="max-w-xl text-base leading-relaxed text-[#8892B0] sm:text-lg">
+                {service.heroSubtitle}
+              </p>
+              <p className="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-[#D4AF37]">
+                {serviceMedia.caption}
+              </p>
+            </HeroItem>
+
+            <HeroItem
+              delay={0.28}
+              yOffset={10}
+              className="flex flex-col gap-4 lg:col-span-6 lg:items-end"
+            >
+              <div className="inline-flex flex-wrap items-baseline gap-3 border border-[#D4AF37]/40 bg-[#0A192F]/90 px-5 py-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
+                  Starting Fee
                 </span>
-              </HeroItem>
+                <span className="font-sans text-2xl font-bold tracking-tight text-white tabular-nums">
+                  {service.startingPrice}
+                </span>
+                <span className="text-xs text-[#8892B0]">
+                  ({service.priceFootnote})
+                </span>
+              </div>
 
-              <HeroItem delay={0.14} yOffset={14}>
-                <h1 className="mt-4 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[44px]">
-                  {service.name}
-                </h1>
-              </HeroItem>
-
-              <HeroItem delay={0.2} yOffset={12}>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#D4D1CC] sm:text-lg">
-                  {service.heroSubtitle}
-                </p>
-              </HeroItem>
-
-              <HeroItem delay={0.26} yOffset={10}>
-                <div className="mt-6 inline-flex flex-wrap items-baseline gap-3 border border-[#C6A477]/35 bg-[#1A1B20] px-5 py-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C6A477]">
-                    Starting Fee
-                  </span>
-                  <span className="font-sans text-2xl font-bold tracking-tight text-white tabular-nums">
-                    {service.startingPrice}
-                  </span>
-                  <span className="text-xs text-[#D4D1CC]">
-                    ({service.priceFootnote})
-                  </span>
-                </div>
-              </HeroItem>
-
-              <HeroItem delay={0.32} yOffset={10}>
-                <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                  <a
-                    href="#service-bottom-enquiry"
-                    className="group inline-flex items-center gap-2 rounded-sm bg-[#722F43] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5A2434]"
-                  >
-                    <span>Enquire Now</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </a>
-                  <a
-                    href={SITE_INFO.phoneHref}
-                    className="inline-flex items-center gap-2 rounded-sm border border-[#C6A477]/45 bg-[#1A1B20] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#C6A477] hover:text-[#DFC39D]"
-                  >
-                    <Phone className="h-4 w-4 text-[#C6A477]" />
-                    <span>Call {SITE_INFO.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={`https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(
-                      `Hello WebNest Legal Solutions, I would like details and consultancy assistance for ${service.name}.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#C6A477] hover:text-[#DFC39D]"
-                  >
-                    <MessageCircle className="h-4 w-4 text-[#C6A477]" />
-                    <span>WhatsApp Expert</span>
-                  </a>
-                </div>
-              </HeroItem>
-            </div>
-
-            {/* Right Contextual Service Image Card */}
-            <div className="lg:col-span-6">
-              <HeroImageReveal>
-                <div className="relative pb-3.5 pr-3.5">
-                  <div
-                    aria-hidden="true"
-                    className="absolute bottom-0 right-0 left-3.5 top-3.5 border border-[#C6A477]/70"
-                  />
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#C6A477]/40 bg-[#1A1B20]">
-                    <Image
-                      src={serviceMedia.image}
-                      alt={serviceMedia.alt}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 600px"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 border-t border-[#C6A477]/40 bg-[#1A1B20]/88 px-5 py-3.5">
-                      <span className="text-xs font-medium text-white sm:text-sm">
-                        {serviceMedia.caption}
-                      </span>
-                      <span className="shrink-0 border border-[#C6A477]/45 bg-[#24252B] px-3 py-1 text-[11px] font-semibold text-[#DFC39D]">
-                        {service.categoryLabel}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </HeroImageReveal>
-            </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#service-bottom-enquiry"
+                  className="group inline-flex items-center gap-2 rounded-sm bg-[#1E3A8A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#172554]"
+                >
+                  <span>Enquire Now</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </a>
+                <a
+                  href={SITE_INFO.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-sm border border-[#D4AF37]/45 bg-[#0A192F]/80 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#D4AF37] hover:text-[#E5C76B]"
+                >
+                  <Phone className="h-4 w-4 text-[#D4AF37]" />
+                  <span>Call {SITE_INFO.phoneDisplay}</span>
+                </a>
+                <a
+                  href={`https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(
+                    `Hello WebNest Legal Solutions, I would like details and consultancy assistance for ${service.name}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#D4AF37] hover:text-[#E5C76B]"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#D4AF37]" />
+                  <span>WhatsApp Expert</span>
+                </a>
+              </div>
+            </HeroItem>
           </div>
         </div>
       </section>
@@ -205,11 +191,11 @@ export default async function ServiceDetailPage({
               {/* Overview */}
               <SectionReveal>
                 <div>
-                  <h2 className="font-serif text-2xl font-bold text-[#24252B] sm:text-3xl">
+                  <h2 className="font-serif text-2xl font-bold text-[#112240] sm:text-3xl">
                     Overview
                   </h2>
-                  <div className="mt-2 h-[1.5px] w-12 bg-[#C6A477]" />
-                  <p className="mt-5 text-[15.5px] leading-relaxed text-[#34343A]">
+                  <div className="mt-2 h-[1.5px] w-12 bg-[#D4AF37]" />
+                  <p className="mt-5 text-[15.5px] leading-relaxed text-[#1E293B]">
                     {service.overview}
                   </p>
                 </div>
@@ -218,11 +204,11 @@ export default async function ServiceDetailPage({
               {/* Pricing Packages */}
               <SectionReveal>
                 <div>
-                  <h2 className="font-serif text-2xl font-bold text-[#24252B] sm:text-3xl">
+                  <h2 className="font-serif text-2xl font-bold text-[#112240] sm:text-3xl">
                     Consultancy Packages
                   </h2>
-                  <div className="mt-2 h-[1.5px] w-12 bg-[#C6A477]" />
-                  <p className="mt-3 text-sm text-[#77747A]">
+                  <div className="mt-2 h-[1.5px] w-12 bg-[#D4AF37]" />
+                  <p className="mt-3 text-sm text-[#64748B]">
                     Clear service scopes tailored to your business needs.
                   </p>
 
@@ -232,31 +218,31 @@ export default async function ServiceDetailPage({
                         key={tier.name}
                         className={`flex flex-col border p-6 transition-all duration-200 hover:-translate-y-0.5 ${
                           tier.highlighted
-                            ? "border-[#722F43] bg-[#F6F2EC] shadow-[0_12px_28px_rgba(36,37,43,0.08)]"
-                            : "border-[#E2DDD5] bg-white hover:border-[#C6A477]"
+                            ? "border-[#1E3A8A] bg-[#F8FAFC] shadow-[0_12px_28px_rgba(10,25,47,0.08)]"
+                            : "border-[#E2E8F0] bg-white hover:border-[#D4AF37]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <h3 className="font-serif text-xl font-bold text-[#24252B]">
+                          <h3 className="font-serif text-xl font-bold text-[#112240]">
                             {tier.name}
                           </h3>
                           {tier.highlighted && (
-                            <span className="border border-[#C6A477]/60 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#722F43]">
+                            <span className="border border-[#D4AF37]/60 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#1E3A8A]">
                               Recommended
                             </span>
                           )}
                         </div>
-                        <p className="mt-3 font-sans text-3xl font-bold tracking-tight text-[#24252B] tabular-nums">
+                        <p className="mt-3 font-sans text-3xl font-bold tracking-tight text-[#112240] tabular-nums">
                           {tier.price}
                         </p>
-                        <p className="mt-1 text-xs font-medium text-[#77747A]">
+                        <p className="mt-1 text-xs font-medium text-[#64748B]">
                           {tier.note}
                         </p>
 
-                        <ul className="mt-5 space-y-2.5 border-t border-[#E2DDD5] pt-5 text-sm text-[#34343A]">
+                        <ul className="mt-5 space-y-2.5 border-t border-[#E2E8F0] pt-5 text-sm text-[#1E293B]">
                           {tier.features.map((feat) => (
                             <li key={feat} className="flex items-start gap-2.5">
-                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#722F43]" />
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" />
                               <span>{feat}</span>
                             </li>
                           ))}
@@ -267,8 +253,8 @@ export default async function ServiceDetailPage({
                             href="#service-bottom-enquiry"
                             className={`inline-flex w-full items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-semibold transition-colors ${
                               tier.highlighted
-                                ? "bg-[#722F43] text-white hover:bg-[#5A2434]"
-                                : "border border-[#24252B] text-[#24252B] hover:bg-[#24252B] hover:text-white"
+                                ? "bg-[#1E3A8A] text-white hover:bg-[#172554]"
+                                : "border border-[#112240] text-[#112240] hover:bg-[#112240] hover:text-white"
                             }`}
                           >
                             <span>Get Started</span>
@@ -284,18 +270,18 @@ export default async function ServiceDetailPage({
               {/* Key Benefits */}
               <SectionReveal>
                 <div>
-                  <h2 className="font-serif text-2xl font-bold text-[#24252B] sm:text-3xl">
+                  <h2 className="font-serif text-2xl font-bold text-[#112240] sm:text-3xl">
                     Key Advantages
                   </h2>
-                  <div className="mt-2 h-[1.5px] w-12 bg-[#C6A477]" />
+                  <div className="mt-2 h-[1.5px] w-12 bg-[#D4AF37]" />
                   <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {service.whyItMatters.map((point) => (
                       <div
                         key={point}
-                        className="flex items-start gap-3 border border-[#E2DDD5] bg-[#F6F2EC]/70 p-4"
+                        className="flex items-start gap-3 border border-[#E2E8F0] bg-[#F8FAFC]/70 p-4"
                       >
-                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#C6A477]" />
-                        <p className="text-sm leading-relaxed text-[#34343A]">{point}</p>
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#D4AF37]" />
+                        <p className="text-sm leading-relaxed text-[#1E293B]">{point}</p>
                       </div>
                     ))}
                   </div>
@@ -305,29 +291,29 @@ export default async function ServiceDetailPage({
               {/* Eligibility & Documents */}
               <SectionReveal>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                  <div className="border border-[#E2DDD5] bg-white p-6">
-                    <h3 className="font-serif text-xl font-bold text-[#24252B]">
+                  <div className="border border-[#E2E8F0] bg-white p-6">
+                    <h3 className="font-serif text-xl font-bold text-[#112240]">
                       Eligibility &amp; Applicability
                     </h3>
-                    <ul className="mt-4 space-y-3 text-sm text-[#77747A]">
+                    <ul className="mt-4 space-y-3 text-sm text-[#64748B]">
                       {service.eligibilityOrScope.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C6A477]" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="border border-[#E2DDD5] bg-[#F6F2EC] p-6">
-                    <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-[#24252B]">
-                      <FileText className="h-5 w-5 text-[#722F43]" />
+                  <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                    <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-[#112240]">
+                      <FileText className="h-5 w-5 text-[#1E3A8A]" />
                       <span>Documents Required</span>
                     </h3>
-                    <ul className="mt-4 space-y-3 text-sm text-[#34343A]">
+                    <ul className="mt-4 space-y-3 text-sm text-[#1E293B]">
                       {service.documentsRequired.map((doc) => (
                         <li key={doc} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#722F43]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" />
                           <span>{doc}</span>
                         </li>
                       ))}
@@ -339,24 +325,24 @@ export default async function ServiceDetailPage({
               {/* Step-by-Step Workflow */}
               <SectionReveal>
                 <div>
-                  <h2 className="font-serif text-2xl font-bold text-[#24252B] sm:text-3xl">
+                  <h2 className="font-serif text-2xl font-bold text-[#112240] sm:text-3xl">
                     How WebNest Assists You
                   </h2>
-                  <div className="mt-2 h-[1.5px] w-12 bg-[#C6A477]" />
+                  <div className="mt-2 h-[1.5px] w-12 bg-[#D4AF37]" />
                   <div className="mt-6 space-y-4">
                     {service.processSteps.map((st, idx) => (
                       <div
                         key={st.title}
-                        className="flex items-start gap-4 border border-[#E2DDD5] bg-white p-5 transition-colors hover:border-[#C6A477]"
+                        className="flex items-start gap-4 border border-[#E2E8F0] bg-white p-5 transition-colors hover:border-[#D4AF37]"
                       >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#C6A477]/60 bg-[#24252B] font-serif text-sm font-bold text-[#C6A477]">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#D4AF37]/60 bg-[#112240] font-serif text-sm font-bold text-[#D4AF37]">
                           0{idx + 1}
                         </div>
                         <div>
-                          <h3 className="font-serif text-lg font-semibold text-[#24252B]">
+                          <h3 className="font-serif text-lg font-semibold text-[#112240]">
                             {st.title}
                           </h3>
-                          <p className="mt-1 text-sm leading-relaxed text-[#77747A]">
+                          <p className="mt-1 text-sm leading-relaxed text-[#64748B]">
                             {st.detail}
                           </p>
                         </div>
@@ -370,20 +356,20 @@ export default async function ServiceDetailPage({
             {/* Right Sidebar */}
             <aside className="space-y-8 lg:sticky lg:top-26 lg:col-span-4 lg:self-start">
               {/* Related Services in Same Category */}
-              <div className="border border-[#E2DDD5] bg-[#F6F2EC] p-6">
-                <h3 className="font-serif text-xl font-bold text-[#24252B]">
+              <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                <h3 className="font-serif text-xl font-bold text-[#112240]">
                   More in {service.categoryLabel}
                 </h3>
-                <div className="mt-2 h-[1.5px] w-10 bg-[#C6A477]" />
-                <ul className="mt-4 divide-y divide-[#E2DDD5]">
+                <div className="mt-2 h-[1.5px] w-10 bg-[#D4AF37]" />
+                <ul className="mt-4 divide-y divide-[#E2E8F0]">
                   {siblingServices.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="group flex items-center justify-between py-3 text-sm font-medium text-[#34343A] transition-colors hover:text-[#722F43]"
+                        className="group flex items-center justify-between py-3 text-sm font-medium text-[#1E293B] transition-colors hover:text-[#1E3A8A]"
                       >
                         <span>{item.label}</span>
-                        <ArrowRight className="h-4 w-4 text-[#C6A477] transition-transform group-hover:translate-x-1 group-hover:text-[#722F43]" />
+                        <ArrowRight className="h-4 w-4 text-[#D4AF37] transition-transform group-hover:translate-x-1 group-hover:text-[#1E3A8A]" />
                       </Link>
                     </li>
                   ))}
@@ -391,18 +377,18 @@ export default async function ServiceDetailPage({
               </div>
 
               {/* Direct Support Card */}
-              <div className="border border-[#C6A477]/35 bg-[#24252B] p-6 text-white">
+              <div className="border border-[#D4AF37]/35 bg-[#112240] p-6 text-white">
                 <h3 className="font-serif text-xl font-bold text-white">
                   Need Clarification Before Applying?
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#D4D1CC]">
+                <p className="mt-2 text-sm leading-relaxed text-[#8892B0]">
                   Speak with our Kolkata consultancy desk for document guidance and exact
                   statutory fee estimates.
                 </p>
                 <div className="mt-5 space-y-3 text-sm">
                   <a
                     href={SITE_INFO.phoneHref}
-                    className="flex items-center gap-2.5 font-semibold text-[#DFC39D] transition-colors hover:text-white"
+                    className="flex items-center gap-2.5 font-semibold text-[#E5C76B] transition-colors hover:text-white"
                   >
                     <Phone className="h-4 w-4" />
                     <span>{SITE_INFO.phoneDisplay}</span>
@@ -411,9 +397,9 @@ export default async function ServiceDetailPage({
                     href={SITE_INFO.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#722F43] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5A2434]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#1E3A8A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#172554]"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#DFC39D]" />
+                    <MessageCircle className="h-4 w-4 text-[#E5C76B]" />
                     <span>Message on WhatsApp</span>
                   </a>
                 </div>
@@ -426,28 +412,28 @@ export default async function ServiceDetailPage({
       {/* Single Registration / Enquiry CTA Section at Bottom */}
       <section
         id="service-bottom-enquiry"
-        className="border-t border-[#E2DDD5] bg-[#F6F2EC] py-16 lg:py-22"
+        className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-22"
       >
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
           <SectionReveal>
-            <div className="overflow-hidden border border-[#E2DDD5] bg-white">
+            <div className="overflow-hidden border border-[#E2E8F0] bg-white">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Left Service Context & Image Panel */}
-                <div className="flex flex-col justify-between bg-[#24252B] p-7 text-white sm:p-9 lg:col-span-5">
+                <div className="flex flex-col justify-between bg-[#112240] p-7 text-white sm:p-9 lg:col-span-5">
                   <div>
-                    <span className="inline-block border border-[#C6A477]/45 bg-[#1A1B20] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#DFC39D]">
+                    <span className="inline-block border border-[#D4AF37]/45 bg-[#0A192F] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#E5C76B]">
                       {service.categoryLabel}
                     </span>
                     <h2 className="mt-3 font-serif text-2xl font-bold text-white sm:text-3xl">
                       Start Your {service.shortTitle} Enquiry
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#D4D1CC]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#8892B0]">
                       Complete the registration enquiry form and a WebNest Legal Solutions
                       advisor will guide you with document checklists and exact statutory
                       vs. consultancy fees.
                     </p>
 
-                    <div className="mt-6 overflow-hidden border border-[#C6A477]/30">
+                    <div className="mt-6 overflow-hidden border border-[#D4AF37]/30">
                       <div className="relative aspect-[16/10] w-full">
                         <Image
                           src={serviceMedia.image}
@@ -460,8 +446,8 @@ export default async function ServiceDetailPage({
                     </div>
                   </div>
 
-                  <div className="mt-6 border-t border-white/15 pt-5 text-xs text-[#D4D1CC]">
-                    <p className="font-semibold text-[#DFC39D]">{serviceMedia.caption}</p>
+                  <div className="mt-6 border-t border-white/15 pt-5 text-xs text-[#8892B0]">
+                    <p className="font-semibold text-[#E5C76B]">{serviceMedia.caption}</p>
                     <p className="mt-1">Direct Helpline: {SITE_INFO.phoneDisplay}</p>
                   </div>
                 </div>

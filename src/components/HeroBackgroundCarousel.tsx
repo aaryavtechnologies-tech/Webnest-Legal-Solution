@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
@@ -10,15 +10,15 @@ export interface HeroSlide {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    src: "/images/hero-legal-desk.jpg",
+    src: "/images/webnest-photo-05.jpg",
     alt: "Executive legal consultancy desk with bound compliance folders and brass scales of justice",
   },
   {
-    src: "/images/hero-law-scales.jpg",
+    src: "/images/webnest-photo-01.jpg",
     alt: "Modern law office desk featuring brass scales of justice and legal reference library",
   },
   {
-    src: "/images/hero-signing-docs.jpg",
+    src: "/images/webnest-photo-03.jpg",
     alt: "Signing business registration and legal compliance documentation with executive pen",
   },
 ];
@@ -73,11 +73,11 @@ export default function HeroBackgroundCarousel() {
       {/* Deep Navy Directional Scrim for High Contrast Readability */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1A1B20]/95 via-[#24252B]/88 to-[#24252B]/35 lg:to-[#24252B]/25"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A192F]/95 via-[#112240]/88 to-[#112240]/35 lg:to-[#112240]/25"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1A1B20]/75 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A192F]/75 to-transparent"
       />
 
       {/* Subtle Slide Indicator Dots */}
@@ -96,9 +96,9 @@ export default function HeroBackgroundCarousel() {
               aria-selected={isActive}
               aria-label={`Show slide ${idx + 1} of ${HERO_SLIDES.length}`}
               onClick={() => setActiveIndex(idx)}
-              className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A477] ${
+              className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
                 isActive
-                  ? "w-7 bg-[#C6A477]"
+                  ? "w-7 bg-[#D4AF37]"
                   : "w-2 bg-white/45 hover:bg-white/75"
               }`}
             />
